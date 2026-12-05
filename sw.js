@@ -1,6 +1,6 @@
 // Guarda o app no aparelho para abrir sem internet.
 // Ao publicar uma versão nova, troque o número em CACHE (ex.: v2).
-var CACHE = 'meucaixa-v8';
+var CACHE = 'meucaixa-v9';
 var ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
 self.addEventListener('install', function (e) {
@@ -26,4 +26,10 @@ self.addEventListener('fetch', function (e) {
       return resp;
     }).catch(function () { return caches.match(e.request); })
   );
+});
+
+// Ao tocar na notificação, abre ou volta para o app.
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  e.waitUntil(clients.matchAll({ type: 'window' }).then(function (l) { return l.length ? l[0].focus() : clients.openWindow('./'); }));
 });

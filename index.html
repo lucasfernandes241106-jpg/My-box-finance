@@ -93,6 +93,7 @@ dialog::backdrop{background:rgba(10,12,28,.55)}
 
 .v{display:none}
 body[data-t=home] .v-home,body[data-t=orc] .v-orc,body[data-t=cards] .v-cards,body[data-t=metas] .v-metas,body[data-t=rel] .v-rel{display:block}
+body[data-t=ag] .v-ag{display:block}
 .top .ico{background:var(--card);color:var(--ink)}
 .top .ico{width:34px;height:34px;font-size:1rem}.top{gap:6px}.top h1{font-size:1.1rem;white-space:nowrap}
 .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
@@ -113,7 +114,7 @@ body[data-t=home] .v-home,body[data-t=orc] .v-orc,body[data-t=cards] .v-cards,bo
 .fab{display:none}body[data-t=home] .fab,body[data-t=orc] .fab,body[data-t=cards] .fab{display:block}
 .pill{font-size:.75rem;padding:2px 10px;border-radius:999px;background:var(--bg);font-weight:700}.pill.ok{color:var(--in)}.pill.bad{color:var(--out)}.pill.w{color:var(--want)}
 details{margin-top:6px}summary{cursor:pointer;color:var(--muted);font-size:.9rem;padding:4px 0}
-.tabs button{padding:8px 2px;font-size:.72rem}
+.tabs button{padding:8px 1px;font-size:.66rem}.tabs svg{width:21px;height:21px}
 #splash{position:fixed;inset:0;background:#000000;z-index:50;display:grid;place-content:center;justify-items:center;gap:20px;transition:opacity .45s ease;animation:sf .45s 2.4s forwards}
 #splash.out{opacity:0;pointer-events:none}
 #splash svg{width:132px;height:132px;transform:rotate(-90deg)}
@@ -139,6 +140,17 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--muted);font-size:.9rem
 #splash img{width:min(52vw,210px);height:auto;border-radius:22%;animation:pop .9s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 0 70px rgba(20,231,159,.25)}
 @keyframes pop{from{opacity:0;transform:scale(.8)}}
 @media (prefers-reduced-motion:reduce){#splash img{animation:none}}
+.sw{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;flex:none;border:0;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}
+.sw:checked{background:var(--pri)}.sw:checked::after{left:21px;background:#000}
+.agrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.agtxt{display:grid;gap:2px}.agtxt small{color:var(--muted);font-size:.82rem}
+.ln-a{fill:none;stroke:var(--pri);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ln-b{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4}
+.pt{fill:var(--pri)}.ax{stroke:var(--line)}
+.chart svg{width:100%;height:auto}
+.mis{background:var(--bg);border-left:4px solid var(--pri);border-radius:12px;padding:12px;margin:8px 0}
+.chk{display:flex;gap:8px;align-items:center;padding:4px 0;font-size:.92rem}
 @media (prefers-reduced-motion:reduce){.obar i{transition:none}}
 </style>
 </head>
@@ -174,6 +186,16 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--muted);font-size:.9rem
     <p class="note">Orientações gerais de educação financeira, baseadas na regra 50-30-20. Não são recomendação de investimento personalizada.</p>
   </section>
 
+  <section class="card v v-home" id="hnud" aria-label="Agentes" style="display:none">
+    <h2>🤖 Escolha seus agentes</h2>
+    <p class="muted" style="margin:0">São 7 ajudantes que analisam seus gastos, avisam, reclamam e até sorteiam missões. Ligue só os que quiser.</p>
+    <div class="acts"><button class="go" id="hnudb">Escolher agentes</button></div>
+  </section>
+  <section class="card v v-home" id="hmis" aria-label="Missão" style="display:none">
+    <h2>⚡ Missão Relâmpago</h2>
+    <div class="mis"><b id="hmt"></b><p class="muted" id="hmp" style="margin:4px 0 0"></p></div>
+    <div class="acts"><button id="hmx">Trocar missão</button><button class="go" id="hmo">Concluí!</button></div>
+  </section>
   <section class="card v v-home" aria-label="Lançamentos">
     <h2>Lançamentos do mês</h2>
     <input class="srch" id="q" type="search" placeholder="Buscar por nome ou categoria" aria-label="Buscar lançamentos" autocomplete="off">
@@ -191,6 +213,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--muted);font-size:.9rem
     <p class="muted" style="margin:0 0 6px">Defina quanto pode gastar em cada categoria. Eu aviso ao chegar a 80% e ao passar do limite.</p>
     <div id="orc"></div>
   </section>
+  <div class="v v-ag" id="agbox"></div>
   <section class="card v v-cards" aria-label="Novo cartão">
     <h2>Novo cartão</h2>
     <div class="grid"><div class="f full"><label for="cn">Nome do cartão</label><input id="cn" maxlength="30" placeholder="Ex.: Nubank" autocomplete="off"></div>
@@ -243,6 +266,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--muted);font-size:.9rem
   <button data-t="orc" aria-current="false"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 7l2-3h12l2 3M16 13h2"/></svg>Orçamento</button>
   <button data-t="cards" aria-current="false"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Cartões</button>
   <button data-t="metas" aria-current="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Metas</button>
+  <button data-t="ag" aria-current="false"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 16h6"/></svg>Agentes</button>
   <button data-t="rel" aria-current="false"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Relatórios</button>
 </nav>
 <button class="fab" id="fab">+ Novo lançamento</button>
@@ -368,15 +392,17 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--muted);font-size:.9rem
     if(it.t==='out'&&it.cd){var cc=cardById(it.cd);if(cc&&cc.limite>0){var tt=usado(cc)+it.v*(+$('rep').value||1);
       if(tt>cc.limite)out.push({l:'stop',x:'Esta compra deixa o cartão '+cc.nome+' acima do limite: você usaria '+brl.format(tt)+' de '+brl.format(cc.limite)+'.'});
       else if(tt>cc.limite*.8)out.push({l:'warn',x:'Com esta compra você usa '+pct(tt,cc.limite)+'% do limite do cartão '+cc.nome+'.'})}}
+    if(ag.ranzinza&&it.t==='out'){var rb=reclama(it,list,a);if(rb)out.push({l:'stop',x:rb})}
     return out;
   }
 
   var pending=null;
   function commit(it){if(editing){applyEdit(it);return}
+    var antes=ag.sentinela?overIn(it.dt.slice(0,7)):[];
     var n=+$('rep').value||1;
     for(var i=0;i<n;i++){var c2=Object.assign({},it);if(i)c2.id=Date.now()+Math.random();if(n>1){c2.g=it.id;c2.d=it.d+' ('+(i+1)+'/'+n+')';c2.dt=addMonths(it.dt,i)}tx.push(c2)}
     if($('rep').value==='fixa')novaFixa(it);
-    save();cur=it.dt.slice(0,7);$('rep').value='1';
+    save();cur=it.dt.slice(0,7);$('rep').value='1';sentinela(it,antes);
     $('valor').value='';$('desc').value='';
     $('df').close();$('dc').close();render();
     toast(it.t==='inv'?'Investimento registrado. Bom passo!':it.t==='in'?'Entrada registrada.':'Gasto registrado.');
@@ -481,8 +507,8 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--muted);font-size:.9rem
   function bar(p,color){var b=mk('div','obar'),f=mk('i');f.style.width=Math.min(p*100,100)+'%';f.style.background=color;b.appendChild(f);return b}
   function field(ph,label){var i=document.createElement('input');i.type='text';i.inputMode='decimal';i.placeholder=ph;i.setAttribute('aria-label',label);return i}
 
-  function drawExtra(mes){var t=document.body.dataset.t;
-    if(t==='cards')renderCards();else if(t==='orc'){renderFixas();renderOrc(mes)}else if(t==='metas')renderMetas();else if(t==='rel')renderRel(mes)}
+  function drawExtra(mes){var t=document.body.dataset.t;homeAg();
+    if(t==='cards')renderCards();else if(t==='orc'){renderFixas();renderOrc(mes)}else if(t==='metas')renderMetas();else if(t==='rel')renderRel(mes);else if(t==='ag')renderAg()}
 
   function renderOrc(mes){
     var sp={};mes.forEach(function(x){if(x.t==='out')sp[x.c]=(sp[x.c]||0)+x.v});
@@ -724,9 +750,166 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--muted);font-size:.9rem
       line.appendChild(inp);line.appendChild(ad);line.appendChild(en);row.appendChild(line);box.appendChild(row)})}
   document.addEventListener('visibilitychange',function(){if(!document.hidden){gerarFixas();render()}});
   gerarFixas();
+  var AG=[
+    {id:'radar',n:'Radar Mensal',i:'📈',d:'Compara seus gastos com os do mês anterior num gráfico de linhas.'},
+    {id:'pulso',n:'Pulso Semanal',i:'🗓️',d:'Resume seus gastos de cada semana do mês.'},
+    {id:'farol',n:'Farol Invest',i:'🔦',d:'Analisa seus investimentos e traz uma oportunidade nova por dia.'},
+    {id:'sentinela',n:'Sentinela',i:'🚨',d:'Manda um alerta com notificação quando você passa de um limite.'},
+    {id:'ranzinza',n:'Mestre Ranzinza',i:'😤',d:'Reclama quando você gasta de um jeito absurdo.'},
+    {id:'missao',n:'Missão Relâmpago',i:'⚡',d:'Sorteia uma missão inesperada para quebrar a rotina.'},
+    {id:'maestro',n:'Maestro',i:'🎼',d:'Analisa seu extrato e organiza sua vida financeira.'}];
+  var ag=ld('meucaixa:agentes',{}),taxa=ld('meucaixa:taxa',0),missao=ld('meucaixa:missao',{d:'',id:-1,ok:false,pts:0,n:0});
+  function sa(){sv('meucaixa:agentes',ag)}
+
+  // --- Sentinela ---
+  function overIn(m){var sp={};monthList(m).forEach(function(x){if(x.t==='out')sp[x.c]=(sp[x.c]||0)+x.v});return Object.keys(lim).filter(function(c){return sp[c]>lim[c]})}
+  function notificar(t,b){
+    try{if(!('Notification' in window)||Notification.permission!=='granted')return;
+      var o={body:b,icon:'icon-192.png',tag:'mbf'};
+      if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification(t,o)}).catch(function(){new Notification(t,o)});
+      else new Notification(t,o)}catch(e){}}
+  function sentinela(it,antes){
+    if(!ag.sentinela||it.t!=='out')return;
+    var novos=overIn(it.dt.slice(0,7)).filter(function(c){return antes.indexOf(c)<0});
+    if(!novos.length)return;
+    var msg='Você passou do limite de '+novos.join(' e ')+'. Veja a aba Orçamento.';
+    notificar('🚨 Limite ultrapassado',msg);setTimeout(function(){toast('🚨 '+msg)},1200)}
+  function pedePerm(){
+    if(!('Notification' in window)){toast('Este navegador não oferece notificações.');return}
+    if(Notification.permission==='default')Notification.requestPermission().then(function(){render()})}
+
+  // --- Mestre Ranzinza ---
+  var OP=['Ei, ei, ei!','Você só pode estar brincando.','Respira fundo.','Aff...','Sério mesmo?','Calma lá, campeão!'],FIM=['Tem certeza?','Que tal esperar 24 horas antes de comprar?','Seu eu do futuro está olhando feio pra você.','Pense nas suas metas!','O saldo do fim do mês agradece se você pensar de novo.'];
+  function pick(a){return a[Math.floor(Math.random()*a.length)]}
+  function reclama(it,list,a){
+    var cat=tx.filter(function(x){return x.t==='out'&&x.c===it.c&&x!==editing}),med=cat.length>=3?soma(cat)/cat.length:0,why='';
+    var hoje=list.filter(function(x){return x.t==='out'&&x.dt===it.dt&&groupOf(x.c)==='want'}).length;
+    if(med>0&&it.v>=med*3&&it.v>=100)why='Isso é '+Math.round(it.v/med)+'× o que você costuma gastar em '+it.c+' ('+brl.format(med)+').';
+    else if(a.tin>0&&groupOf(it.c)==='want'&&it.v>=a.tin*.3)why='Um único gasto de desejo que come '+pct(it.v,a.tin)+'% da renda do mês!';
+    else if(groupOf(it.c)==='want'&&hoje>=4)why='Já é o '+(hoje+1)+'º gasto com desejos no mesmo dia.';
+    return why?'😤 Mestre Ranzinza: '+pick(OP)+' '+why+' '+pick(FIM):''}
+
+  // --- Missão Relâmpago ---
+  var MIS=[
+    {t:'Fique 24 horas sem gastar com desejos',p:30,auto:function(){return !tx.some(function(x){return x.t==='out'&&x.dt===today()&&groupOf(x.c)==='want'})}},
+    {t:'Cozinhe em casa hoje em vez de pedir delivery',p:20},{t:'Guarde R$ 5 (ou o troco do dia) em uma meta',p:15},
+    {t:'Revise uma assinatura: você ainda usa? Se não, cancele',p:25},{t:'Faça um trajeto curto a pé ou de bicicleta hoje',p:15},
+    {t:'Anote todos os gastos de hoje antes de dormir',p:15},{t:'Use algo que você já tem em casa em vez de comprar um novo',p:20},
+    {t:'Compare o preço de uma compra pendente em 3 lugares',p:20},{t:'Leve marmita ou lanche de casa amanhã',p:20},
+    {t:'Pesquise quanto rende a sua reserva e compare com outra opção',p:25},{t:'Defina um limite para a categoria em que você mais gasta',p:25},
+    {t:'Venda ou doe algo que você não usa mais',p:30},{t:'Espere 24 horas antes de qualquer compra por impulso',p:20},{t:'Troque uma saída paga por um programa gratuito hoje',p:20}];
+  function missaoAtiva(){return missao.d===today()&&missao.id>=0}
+  function sorteia(){var i;do{i=Math.floor(Math.random()*MIS.length)}while(i===missao.id&&MIS.length>1);missao.d=today();missao.id=i;missao.ok=false;sv('meucaixa:missao',missao)}
+  function iniciaMissao(){if(ag.missao&&missao.d!==today()&&Math.random()<.75)sorteia()}
+  function concluiMissao(){var m=MIS[missao.id];if(!m||missao.ok)return;
+    if(m.auto&&!m.auto()){toast('Parece que você já gastou com desejos hoje. Tente de novo amanhã!');return}
+    missao.ok=true;missao.pts+=m.p;missao.n++;sv('meucaixa:missao',missao);render();toast('⚡ Missão cumprida! +'+m.p+' pontos')}
+  function homeAg(){
+    var n=AG.filter(function(a){return ag[a.id]}).length;$('hnud').style.display=n?'none':'';
+    var on=ag.missao&&missaoAtiva()&&!missao.ok;$('hmis').style.display=on?'':'none';
+    if(on){$('hmt').textContent=MIS[missao.id].t;$('hmp').textContent='Vale '+MIS[missao.id].p+' pontos. Missão surpresa de hoje!'}}
+  $('hnudb').onclick=function(){document.querySelector('.tabs button[data-t=ag]').click()};
+  $('hmo').onclick=concluiMissao;$('hmx').onclick=function(){sorteia();render()};
+
+  // --- painéis ---
+  function cumul(m){var D=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate(),a=[0],i;for(i=1;i<=D;i++)a.push(0);
+    monthList(m).forEach(function(x){if(x.t==='out')a[+x.dt.slice(8,10)]+=x.v});for(i=1;i<=D;i++)a[i]+=a[i-1];return a}
+  function pRadar(c){
+    var pm=addMonths(cur+'-01',-1).slice(0,7),A=cumul(cur),B=cumul(pm),now=cur===today().slice(0,7),dia=now?Math.min(new Date().getDate(),A.length-1):A.length-1;
+    var mx=Math.max(A[dia],B[B.length-1],1),X=function(i){return 8+i/31*300},Y=function(v){return 128-v/mx*112},pa='',pb='',i;
+    for(i=0;i<=dia;i++)pa+=(i?'L':'M')+X(i).toFixed(1)+','+Y(A[i]).toFixed(1);
+    for(i=0;i<B.length;i++)pb+=(i?'L':'M')+X(i).toFixed(1)+','+Y(B[i]).toFixed(1);
+    var d=mk('div','chart');
+    d.innerHTML='<svg viewBox="0 0 316 150" role="img" aria-label="Gastos acumulados no mês atual e no anterior"><line class="ax" x1="8" y1="128" x2="308" y2="128"/><path class="ln-b" d="'+pb+'"/><path class="ln-a" d="'+pa+'"/><circle class="pt" cx="'+X(dia).toFixed(1)+'" cy="'+Y(A[dia]).toFixed(1)+'" r="4.5"/><text class="bt" x="8" y="142">dia 1</text><text class="bt" x="150" y="142" text-anchor="middle">15</text><text class="bt" x="308" y="142" text-anchor="end">31</text></svg>';
+    c.appendChild(d);
+    c.appendChild(mk('p','muted','━ '+fmtM(cur)+'   ┅ '+fmtM(pm)+' (mês anterior)'));
+    var ga=A[dia],gb=B[Math.min(dia,B.length-1)];
+    c.appendChild(mk('p',null,gb>0?'Até o dia '+dia+' você gastou '+brl.format(ga)+'. No mês anterior, até o mesmo dia, foram '+brl.format(gb)+' ('+(ga>=gb?'+':'−')+Math.abs(Math.round((ga-gb)/gb*100))+'%).':'Não há gastos no mês anterior para comparar ainda. Até o dia '+dia+' você gastou '+brl.format(ga)+'.'));
+    if(gb>0)c.appendChild(mk('p','muted','O mês anterior fechou em '+brl.format(B[B.length-1])+'.'))}
+  function pPulso(c){
+    var ms=monthList(cur),ws=[[1,7],[8,14],[15,21],[22,28],[29,31]],tot=0;
+    var rows=ws.map(function(w){var o=0,n=0,mx=null;ms.forEach(function(x){var d=+x.dt.slice(8,10);if(d<w[0]||d>w[1])return;
+      if(x.t==='in')n+=x.v;else if(x.t==='out'){o+=x.v;if(!mx||x.v>mx.v)mx=x}});tot+=o;return{w:w,o:o,n:n,mx:mx}}).filter(function(r,k){return r.o>0||r.n>0||k<4});
+    var max=Math.max.apply(null,rows.map(function(r){return r.o}))||1,pior=rows.reduce(function(a,r){return r.o>a.o?r:a},rows[0]);
+    rows.forEach(function(r,k){var row=mk('div','orow'),top=mk('div','otop');
+      top.appendChild(mk('b',null,'Semana '+(k+1)+' · dias '+r.w[0]+(r.w[0]===29?' ao fim':'–'+r.w[1])));top.appendChild(mk('span',r.o?'out':'muted',brl.format(r.o)));
+      row.appendChild(top);row.appendChild(bar(r.o/max,r===pior&&r.o>0?'var(--out)':'var(--need)'));
+      row.appendChild(mk('p','muted',(r.n?'Entradas '+brl.format(r.n)+' · ':'')+(r.mx?'Maior gasto: '+r.mx.d+' ('+brl.format(r.mx.v)+')':'Sem gastos')));c.appendChild(row)});
+    if(tot>0)c.appendChild(mk('p',null,'Semana mais pesada: a '+(rows.indexOf(pior)+1)+'ª, com '+pct(pior.o,tot)+'% dos gastos do mês. Média por semana: '+brl.format(tot/rows.filter(function(r){return r.o>0}).length)+'.'))}
+  function mediaNeed(){var b=today().slice(0,7)+'-01',v=[];for(var k=1;k<=3;k++){var n=stats(monthList(addMonths(b,-k).slice(0,7))).need;if(n>0)v.push(n)}
+    return v.length?v.reduce(function(a,x){return a+x},0)/v.length:stats(monthList(b.slice(0,7))).need}
+  function pFarol(c){
+    var iv=tx.filter(function(x){return x.t==='inv'}),tot=soma(iv),rs=soma(iv.filter(function(x){return x.c==='Reserva de emergência'})),meta=mediaNeed()*3,s=stats(monthList(cur)),op=[];
+    c.appendChild(mk('p',null,'Total investido: '+brl.format(tot)));
+    if(meta>0){var r=mk('div','orow');r.appendChild(mk('p','muted','Reserva de emergência: '+brl.format(rs)+' de '+brl.format(meta)+' (3 meses de necessidades)'));r.appendChild(bar(rs/meta,'var(--inv)'));c.appendChild(r)}
+    var por={};iv.forEach(function(x){por[x.c]=(por[x.c]||0)+x.v});
+    Object.keys(por).sort(function(a,b){return por[b]-por[a]}).forEach(function(k){var r=mk('div','orow'),t=mk('div','otop');t.appendChild(mk('span',null,k));t.appendChild(mk('span','muted',brl.format(por[k])+' · '+pct(por[k],tot)+'%'));r.appendChild(t);r.appendChild(bar(por[k]/tot,'var(--inv)'));c.appendChild(r)});
+    var inp=field('Sua taxa de rendimento ao ano (%)','Taxa de rendimento ao ano');inp.value=taxa?String(taxa).replace('.',','):'';
+    inp.onchange=function(){var n=parseValor(inp.value);taxa=n>0?n:0;sv('meucaixa:taxa',taxa);render()};c.appendChild(inp);
+    if(taxa>0&&tot>0)c.appendChild(mk('p','muted','Com '+String(taxa).replace('.',',')+'% ao ano, seus '+brl.format(tot)+' rendem cerca de '+brl.format(tot*(Math.pow(1+taxa/100,1/12)-1))+' por mês (bruto).'));
+    if(meta>0&&rs<meta)op.push('Complete sua reserva: faltam '+brl.format(meta-rs)+'. Para esse objetivo, costuma-se priorizar liquidez diária e baixo risco, como Tesouro Selic ou CDB de liquidez diária.');
+    if(s.tin>0&&s.saldo>0&&s.inv<s.tin*.2)op.push('Você ainda pode investir até '+brl.format(Math.min(s.saldo,s.tin*.2-s.inv))+' neste mês para chegar aos 20% da renda.');
+    var topk=Object.keys(por).sort(function(a,b){return por[b]-por[a]})[0];if(tot>0&&topk&&por[topk]/tot>.7)op.push('Diversificação: '+pct(por[topk],tot)+'% do que você investiu está em '+topk+'. Pense em distribuir melhor, conforme seu prazo e perfil.');
+    if(taxa>0&&tot>0)op.push('Sua taxa de '+String(taxa).replace('.',',')+'% ao ano rende cerca de '+brl.format(tot*(Math.pow(1+taxa/100,1/12)-1))+' por mês. Compare com outras opções do mesmo prazo e risco.');
+    ['Defina um aporte automático logo depois de receber: quem investe primeiro e gasta o resto costuma poupar mais.','Antes de qualquer produto, confira a liquidez: o dinheiro precisa estar disponível quando você for precisar.','Confira se a instituição é coberta pelo FGC (dentro do limite) em produtos de renda fixa bancária.','Compare taxas sempre pelo mesmo prazo e depois do imposto de renda, não só pela taxa bruta.','Renda variável é para dinheiro que você não vai precisar tão cedo, e só depois da reserva de emergência.','Revise seus investimentos uma vez por mês: o objetivo e o prazo mudaram?'].forEach(function(t){op.push(t)});
+    var dia=Math.floor(Date.now()/864e5),h=mk('div','mis');h.appendChild(mk('b',null,'🔦 Oportunidade de hoje'));h.appendChild(mk('p',null,op[dia%op.length]));c.appendChild(h);
+    c.appendChild(mk('p','note','Análise feita só com os dados do seu app, sem cotações em tempo real. Não é recomendação de investimento.'))}
+  function pSentinela(c){
+    var N='Notification' in window,pm=N?Notification.permission:'x';
+    c.appendChild(mk('p',null,!N?'Este navegador não oferece notificações. Os alertas aparecem dentro do app.':pm==='granted'?'✅ Notificações ativas neste aparelho.':pm==='denied'?'⛔ As notificações estão bloqueadas. Libere nas configurações do site no navegador.':'Notificações ainda não permitidas.'));
+    if(N&&pm==='default'){var b=mk('button','go','Permitir notificações');b.onclick=pedePerm;var l=mk('div','acts');l.appendChild(b);c.appendChild(l)}
+    if(N&&pm==='granted'){var t=mk('button',null,'Enviar um aviso de teste');t.onclick=function(){notificar('🚨 Sentinela','Teste: seus alertas de limite estão funcionando.');toast('Aviso de teste enviado.')};var l2=mk('div','acts');l2.appendChild(t);c.appendChild(l2)}
+    var ov=overIn(cur);
+    c.appendChild(mk('p','muted',!Object.keys(lim).length?'Defina limites na aba Orçamento para a Sentinela vigiar.':ov.length?'Em alerta neste mês: '+ov.join(', ')+'.':'Nenhum limite estourado neste mês.'));
+    c.appendChild(mk('p','note','O aviso chega no momento em que você registra o gasto que ultrapassa o limite. Sem servidor, o app não consegue avisar quando está totalmente fechado.'))}
+  function pRanzinza(c){
+    c.appendChild(mk('p',null,'Ele só abre a boca quando o gasto é absurdo:'));
+    ['3× ou mais a média da categoria (a partir de R$ 100)','um desejo que passa de 30% da renda do mês','5 ou mais gastos com desejos no mesmo dia'].forEach(function(t){c.appendChild(mk('p','muted','• '+t))});
+    var b=mk('button',null,'Ouvir uma bronca de teste'),l=mk('div','acts');b.onclick=function(){toast('😤 '+pick(OP)+' '+pick(FIM))};l.appendChild(b);c.appendChild(l)}
+  function pMissao(c){
+    c.appendChild(mk('p','muted','Pontos: '+missao.pts+' · Missões cumpridas: '+missao.n+' · Nível '+(1+Math.floor(missao.pts/100))));
+    var l=mk('div','acts');
+    if(missaoAtiva()){var m=MIS[missao.id],h=mk('div','mis');h.appendChild(mk('b',null,m.t));h.appendChild(mk('p','muted',missao.ok?'✅ Cumprida hoje! Volte amanhã para outra surpresa.':'Vale '+m.p+' pontos.'));c.appendChild(h);
+      if(!missao.ok){var o=mk('button','go','Concluí!');o.onclick=concluiMissao;var x=mk('button',null,'Trocar missão');x.onclick=function(){sorteia();render()};l.appendChild(x);l.appendChild(o)}}
+    else{c.appendChild(mk('p',null,'Hoje ainda não saiu missão. Elas aparecem de surpresa quando você abre o app, ou você pode sortear uma agora.'));var s=mk('button','go','Sortear missão agora');s.onclick=function(){sorteia();render()};l.appendChild(s)}
+    c.appendChild(l)}
+  function pMaestro(c){
+    var s=stats(monthList(cur)),b=today().slice(0,7)+'-01';
+    var ck=[['Registrar a renda do mês',s.tin>0],['Definir limites em pelo menos 3 categorias',Object.keys(lim).length>=3],['Começar a reserva de emergência',hasReserve()],['Criar uma meta com prazo',metas.some(function(m){return m.prazo})],['Cadastrar uma conta fixa',fixas.length>0],['Fazer um backup',!!ld('meucaixa:bk',0)]],ok=ck.filter(function(x){return x[1]}).length;
+    c.appendChild(mk('p',null,'Organização financeira: '+ok+' de '+ck.length));c.appendChild(bar(ok/ck.length,'var(--pri)'));
+    ck.forEach(function(x){c.appendChild(mk('div','chk',(x[1]?'✅ ':'⬜ ')+x[0]))});
+    if(s.tin>0)c.appendChild(mk('p','muted','Plano 50-30-20 para '+brl.format(s.tin)+': necessidades '+brl.format(s.tin*.5)+' (hoje '+brl.format(s.need)+'), desejos '+brl.format(s.tin*.3)+' (hoje '+brl.format(s.want)+'), investir '+brl.format(s.tin*.2)+' (hoje '+brl.format(s.inv)+').'));
+    var sug={},cnt={};for(var k=1;k<=3;k++){var m=addMonths(b,-k).slice(0,7),sp={};monthList(m).forEach(function(x){if(x.t==='out')sp[x.c]=(sp[x.c]||0)+x.v});
+      Object.keys(sp).forEach(function(cat){sug[cat]=(sug[cat]||0)+sp[cat];cnt[cat]=(cnt[cat]||0)+1})}
+    var sl=Object.keys(sug).filter(function(cat){return !lim[cat]&&sug[cat]>0}).map(function(cat){return[cat,Math.ceil(sug[cat]/cnt[cat]*1.1/10)*10]});
+    if(sl.length){c.appendChild(mk('p',null,'Limites sugeridos (média dos últimos meses + 10%):'));c.appendChild(mk('p','muted',sl.map(function(x){return x[0]+' '+brl.format(x[1])}).join(' · ')));
+      var a1=mk('button','go','Aplicar limites sugeridos'),l1=mk('div','acts');a1.onclick=function(){sl.forEach(function(x){lim[x[0]]=x[1]});sv('meucaixa:limites',lim);render();toast(sl.length+' limites aplicados. Ajuste na aba Orçamento.')};l1.appendChild(a1);c.appendChild(l1)}
+    var re=tx.filter(function(x){return x.t==='out'&&x.c==='Outros'&&catDe(x.d,'out')!=='Outros'});
+    if(re.length){c.appendChild(mk('p',null,re.length+(re.length===1?' lançamento em “Outros” pode ter categoria melhor.':' lançamentos em “Outros” podem ter categoria melhor.')));
+      var a2=mk('button','go','Reclassificar'),l2=mk('div','acts');a2.onclick=function(){re.forEach(function(x){x.c=catDe(x.d,'out')});save();render();toast(re.length+' lançamentos reclassificados.')};l2.appendChild(a2);c.appendChild(l2)}
+    var g={};tx.forEach(function(x){if(x.t!=='out'||x.f||x.g)return;var k=norm(x.d)+'|'+Math.round(x.v);(g[k]=g[k]||[]).push(x)});
+    var rc=Object.keys(g).map(function(k){return g[k]}).filter(function(a){var ms={};a.forEach(function(x){ms[x.dt.slice(0,7)]=1});return Object.keys(ms).length>=2&&!fixas.some(function(f){return norm(f.d)===norm(a[0].d)})});
+    if(rc.length){c.appendChild(mk('p',null,'Parecem contas fixas: '+rc.map(function(a){return a[0].d}).join(', ')+'.'));
+      var a3=mk('button','go','Criar contas fixas'),l3=mk('div','acts');
+      a3.onclick=function(){rc.forEach(function(a,i){var L=a.slice().sort(function(x,y){return x.dt<y.dt?1:-1})[0],fx={id:'f'+Date.now()+i,t:'out',v:L.v,d:L.d,c:L.c,cd:L.cd,dia:+L.dt.slice(8,10),ini:L.dt.slice(0,7)};L.f=fx.id;fixas.push(fx)});
+        sv('meucaixa:fixas',fixas);gerarFixas();save();render();toast('Contas fixas criadas.')};l3.appendChild(a3);c.appendChild(l3)}
+    if(!tx.length)c.appendChild(mk('p','muted','Registre lançamentos ou importe o extrato do banco na aba Relatórios para o Maestro analisar.'));
+    else c.appendChild(mk('p','note','O Maestro analisa todos os lançamentos do app, inclusive os importados do extrato.'))}
+  function renderAg(){
+    var box=$('agbox');box.innerHTML='';
+    var sel=mk('section','card');sel.appendChild(mk('h2',null,'Seus agentes'));
+    sel.appendChild(mk('p','muted','Escolha quais agentes trabalham para você ('+AG.filter(function(a){return ag[a.id]}).length+' de 7 ligados). Dá para ligar e desligar quando quiser.'));
+    AG.forEach(function(a){var l=mk('label','agrow'),t=mk('span','agtxt'),cb=document.createElement('input');
+      cb.type='checkbox';cb.className='sw';cb.checked=!!ag[a.id];cb.setAttribute('role','switch');cb.setAttribute('aria-label',a.n);
+      t.appendChild(mk('b',null,a.i+' '+a.n));t.appendChild(mk('small',null,a.d));l.appendChild(t);l.appendChild(cb);
+      cb.onchange=function(){ag[a.id]=cb.checked;sa();if(cb.checked&&a.id==='sentinela')pedePerm();if(cb.checked&&a.id==='missao')iniciaMissao();render()};sel.appendChild(l)});
+    box.appendChild(sel);
+    var P={radar:pRadar,pulso:pPulso,farol:pFarol,sentinela:pSentinela,ranzinza:pRanzinza,missao:pMissao,maestro:pMaestro};
+    AG.forEach(function(a){if(!ag[a.id])return;var c=mk('section','card');c.appendChild(mk('h2',null,a.i+' '+a.n));P[a.id](c);box.appendChild(c)})}
+  iniciaMissao();
   function validTx(x){return x&&typeof x==='object'&&typeof x.v==='number'&&x.v>0&&typeof x.dt==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.dt)&&['in','out','inv'].indexOf(x.t)>-1&&typeof x.c==='string'}
   $('exp').onclick=function(){
-    var data=JSON.stringify({app:'meucaixa',versao:1,exportadoEm:new Date().toISOString(),itens:tx,limites:lim,metas:metas,cartoes:cartoes,pagas:pagas,fixas:fixas},null,1);
+    var data=JSON.stringify({app:'meucaixa',versao:1,exportadoEm:new Date().toISOString(),itens:tx,limites:lim,metas:metas,cartoes:cartoes,pagas:pagas,fixas:fixas,agentes:ag,missao:missao,taxa:taxa},null,1);
     var a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
     a.download='my-box-finance-backup-'+today()+'.json';
@@ -756,6 +939,9 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--muted);font-size:.9rem
           if(j.pagas&&typeof j.pagas==='object')Object.keys(j.pagas).forEach(function(k){if(j.pagas[k])pagas[k]=true});
           if(Array.isArray(j.fixas))j.fixas.forEach(function(f){if(f&&f.id&&+f.v>0&&['in','out','inv'].indexOf(f.t)>-1&&!fixas.some(function(y){return y.id===String(f.id)}))fixas.push({id:String(f.id),t:f.t,v:+f.v,d:String(f.d||f.c).slice(0,60),c:String(f.c),cd:f.cd,dia:Math.min(31,Math.max(1,+f.dia||1)),ini:f.ini,pulados:f.pulados})});
           sv('meucaixa:fixas',fixas);
+          if(j.agentes&&typeof j.agentes==='object'){Object.keys(j.agentes).forEach(function(k){if(j.agentes[k])ag[k]=true});sv('meucaixa:agentes',ag)}
+          if(j.missao&&typeof j.missao==='object'&&(+j.missao.pts||0)>missao.pts){missao.pts=+j.missao.pts||0;missao.n=+j.missao.n||0;sv('meucaixa:missao',missao)}
+          if(+j.taxa>0&&!taxa){taxa=+j.taxa;sv('meucaixa:taxa',taxa)}
           sv('meucaixa:cartoes',cartoes);sv('meucaixa:pagas',pagas);
           sv('meucaixa:limites',lim);sv('meucaixa:metas',metas);
         }
