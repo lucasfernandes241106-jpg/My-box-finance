@@ -15,15 +15,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
 :root{
-  --bg:#000000;--card:#0e0e10;--ink:#ffffff;--muted:#9a9aa3;--line:#26262b;
-  --need:#4DA3FF;--want:#FFB020;--inv:#B26BFF;--in:#14E79F;--out:#FF5C8A;
-  --btn:#14E79F;--btn-ink:#000000;--hero:#17171a;--pri:#14E79F;color-scheme:dark;
+  --bg:#000000;--card:#0F0B17;--ink:#ffffff;--muted:#A79DBA;--line:#2A2140;
+  --need:#4DA3FF;--want:#FFB020;--inv:#22D3EE;--in:#14E79F;--out:#FF5C8A;
+  --btn:#8B3DFF;--btn-ink:#ffffff;--hero:#25124A;--pri:#A66BFF;color-scheme:dark;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 :root[data-theme="light"]{
-  --bg:#f2f2f4;--card:#fff;--ink:#0b0b0c;--muted:#6b6b72;--line:#e6e6ea;
-  --in:#0a9d6e;--out:#d6336c;--btn:#14E79F;--btn-ink:#000000;--hero:#000000;--pri:#14E79F;color-scheme:light}
-:root:not([data-theme="light"]) .hero{border:1px solid #26262b}
+  --bg:#F4F1FA;--card:#fff;--ink:#0b0b0c;--muted:#6B6578;--line:#E6E1F0;
+  --in:#0a9d6e;--out:#d6336c;--btn:#8B3DFF;--btn-ink:#ffffff;--hero:#000000;--pri:#7A2FEF;color-scheme:light}
+:root:not([data-theme="light"]) .hero{border:1px solid #3A2A66}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -111,7 +111,10 @@ body[data-t=ag] .v-ag{display:block}
 .chips button{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;font-size:.84rem;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
 #rel svg{width:100%;height:auto}.bi{fill:var(--in)}.bo{fill:var(--out)}.bt{fill:var(--muted);font-size:10px}
-.fab{display:none}body[data-t=home] .fab,body[data-t=orc] .fab,body[data-t=cards] .fab{display:block}
+.fab{display:none}body[data-t=home] .fab,body[data-t=orc] .fab{display:block}
+.cfab{display:none;position:fixed;right:max(18px,calc(50% - 342px));bottom:calc(84px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;padding:0;border:0;background:var(--btn);color:var(--btn-ink);cursor:pointer;place-items:center;box-shadow:0 8px 28px rgba(139,61,255,.45)}
+body[data-t=cards] .cfab{display:grid}
+.cfab svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pill{font-size:.75rem;padding:2px 10px;border-radius:999px;background:var(--bg);font-weight:700}.pill.ok{color:var(--in)}.pill.bad{color:var(--out)}.pill.w{color:var(--want)}
 details{margin-top:6px}summary{cursor:pointer;color:var(--muted);font-size:.9rem;padding:4px 0}
 .tabs button{padding:8px 1px;font-size:.66rem}.tabs svg{width:21px;height:21px}
@@ -119,25 +122,25 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--muted);font-size:.9rem
 #splash.out{opacity:0;pointer-events:none}
 #splash svg{width:132px;height:132px;transform:rotate(-90deg)}
 #splash circle{fill:none;stroke-width:13;stroke-linecap:round;animation:gr .8s cubic-bezier(.3,.7,.2,1) both}
-#splash b{font:700 1.5rem Sora,"DM Sans",system-ui,sans-serif;color:#14E79F;letter-spacing:.02em;animation:fu .7s .55s both}
+#splash b{font:700 1.5rem Sora,"DM Sans",system-ui,sans-serif;color:#A66BFF;letter-spacing:.02em;animation:fu .7s .55s both}
 @keyframes gr{from{stroke-dasharray:0 340}}
 @keyframes fu{from{opacity:0;transform:translateY(10px)}}
 @keyframes sf{to{opacity:0;visibility:hidden}}
 .xrow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:.86rem}
 .xrow input{width:18px;height:18px}
 @media (prefers-reduced-motion:reduce){#splash circle,#splash b{animation:none}}
-.hero .balance:not(.neg){color:var(--pri)}
+.hero .balance:not(.neg){color:#B98CFF}
 :root:not([data-theme="light"]) .tabs button[aria-current=page]{color:var(--pri)}
-:root:not([data-theme="light"]) .tabs button[aria-current=page] svg{filter:drop-shadow(0 0 6px rgba(20,231,159,.6))}
-:root[data-theme="light"] .acts .go,:root[data-theme="light"] .fab{border:1.5px solid #000000}
+:root:not([data-theme="light"]) .tabs button[aria-current=page] svg{filter:drop-shadow(0 0 6px rgba(139,61,255,.6))}
+:root[data-theme="light"] .acts .go,:root[data-theme="light"] .fab,:root[data-theme="light"] .cfab{border:1.5px solid #000000}
 :root[data-theme="light"] .seg label:has(input:checked),:root[data-theme="light"] .chips button[aria-pressed=true]{border-color:#000000}
-.fab{box-shadow:0 8px 28px rgba(20,231,159,.3)}
+.fab{box-shadow:0 8px 28px rgba(139,61,255,.3)}
 #undo{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:var(--btn);color:var(--btn-ink);padding:6px 6px 6px 16px;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:6;white-space:nowrap}
 #undo.on{opacity:1;pointer-events:auto}
 #undo button{background:#000000;color:var(--pri);border:0;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
 .hero{background:linear-gradient(165deg,var(--hero),#050506)}
 .top{flex-wrap:wrap;row-gap:10px}
-#splash img{width:min(52vw,210px);height:auto;border-radius:22%;animation:pop .9s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 0 70px rgba(20,231,159,.25)}
+#splash img{width:min(52vw,210px);height:auto;border-radius:22%;animation:pop .9s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 0 70px rgba(139,61,255,.3);filter:hue-rotate(40deg) saturate(1.2)}
 @keyframes pop{from{opacity:0;transform:scale(.8)}}
 @media (prefers-reduced-motion:reduce){#splash img{animation:none}}
 .sw{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;flex:none;border:0;transition:background .2s}
@@ -214,14 +217,6 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--muted);font-size:.9rem
     <div id="orc"></div>
   </section>
   <div class="v v-ag" id="agbox"></div>
-  <section class="card v v-cards" aria-label="Novo cartão">
-    <h2>Novo cartão</h2>
-    <div class="grid"><div class="f full"><label for="cn">Nome do cartão</label><input id="cn" maxlength="30" placeholder="Ex.: Nubank" autocomplete="off"></div>
-    <div class="f"><label for="cl">Limite (R$)</label><input id="cl" inputmode="decimal" placeholder="0,00" autocomplete="off"></div>
-    <div class="f"><label for="cf">Dia do fechamento</label><input id="cf" inputmode="numeric" placeholder="Ex.: 25" autocomplete="off"></div>
-    <div class="f"><label for="cv">Dia do vencimento</label><input id="cv" inputmode="numeric" placeholder="Ex.: 5" autocomplete="off"></div></div>
-    <div class="acts"><button class="go" id="cadd">Cadastrar cartão</button></div>
-  </section>
   <section class="card v v-cards" aria-label="Faturas"><h2>Faturas</h2><p class="muted" style="margin:0 0 6px">Use as setas do mês, no topo, para ver a fatura que fecha em cada mês. Excluir um cartão não apaga as compras.</p><div id="cards"></div></section>
   <section class="card v v-metas" aria-label="Simulador">
     <h2>Simulador de investimento</h2>
@@ -270,6 +265,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--muted);font-size:.9rem
   <button data-t="rel" aria-current="false"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Relatórios</button>
 </nav>
 <button class="fab" id="fab">+ Novo lançamento</button>
+<button class="cfab" id="cfab" aria-label="Cadastrar cartão" title="Cadastrar cartão"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="16" height="12" rx="2"/><path d="M2 11.5h16M20 2.5v6M17 5.5h6"/></svg></button>
 <div id="toast" role="status"></div>
 <div id="undo" role="status"><span id="umsg"></span><button id="ubtn">Desfazer</button></div>
 
@@ -292,6 +288,16 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--muted);font-size:.9rem
   <p class="hint" id="hint"></p>
   <p class="err" id="err" role="alert"></p>
   <div class="acts"><button id="cancel">Cancelar</button><button id="delx" style="display:none">Excluir</button><button class="go" id="add">Salvar</button></div>
+</dialog>
+
+<dialog id="dcard" aria-label="Novo cartão">
+  <h2>Novo cartão</h2>
+  <div class="grid"><div class="f full"><label for="cn">Nome do cartão</label><input id="cn" maxlength="30" placeholder="Ex.: Nubank" autocomplete="off"></div>
+  <div class="f"><label for="cl">Limite (R$)</label><input id="cl" inputmode="decimal" placeholder="0,00" autocomplete="off"></div>
+  <div class="f"><label for="cf">Dia do fechamento</label><input id="cf" inputmode="numeric" placeholder="Ex.: 25" autocomplete="off"></div>
+  <div class="f"><label for="cv">Dia do vencimento</label><input id="cv" inputmode="numeric" placeholder="Ex.: 5" autocomplete="off"></div></div>
+  <p class="err" id="cerr" role="alert"></p>
+  <div class="acts"><button id="ccan">Cancelar</button><button class="go" id="cadd">Cadastrar cartão</button></div>
 </dialog>
 
 <dialog id="dx" aria-label="Importar extrato">
@@ -455,7 +461,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--muted);font-size:.9rem
   function ring(s){
     var C=2*Math.PI*54,start=0,h='<circle cx="70" cy="70" r="54" stroke="rgba(255,255,255,.12)"/>';
     if(s.tin>0){
-      [['need','#4DA3FF'],['want','#FFB020'],['inv','#B26BFF']].forEach(function(p){
+      [['need','#4DA3FF'],['want','#FFB020'],['inv','#22D3EE']].forEach(function(p){
         var share=Math.max(0,Math.min(s[p[0]]/s.tin,1-start)),len=share*C;
         if(len>0.5)h+='<circle cx="70" cy="70" r="54" stroke="'+p[1]+'" stroke-dasharray="'+len+' '+(C-len)+'" stroke-dashoffset="'+(-start*C)+'"/>';
         start+=share;
@@ -474,7 +480,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--muted);font-size:.9rem
     $('tin').textContent=brl.format(s.tin);$('tout').textContent=brl.format(s.out);$('tinv').textContent=brl.format(s.inv);var pv0=previsao(s);$('tprev').textContent=pv0?brl.format(pv0.out):'–';
     ring(s);
     var leg=$('leg');leg.innerHTML='';
-    [['Necessidades','#4DA3FF',s.need,50],['Desejos','#FFB020',s.want,30],['Investimentos','#B26BFF',s.inv,20]].forEach(function(r){
+    [['Necessidades','#4DA3FF',s.need,50],['Desejos','#FFB020',s.want,30],['Investimentos','#22D3EE',s.inv,20]].forEach(function(r){
       var d=document.createElement('div'),i=mk('i'),n=mk('span',null,r[0]+' '),em=mk('em',null,'meta '+r[3]+'%');
       i.style.background=r[1];n.appendChild(em);
       d.appendChild(i);d.appendChild(n);d.appendChild(mk('b',null,brl.format(r[2])+' · '+pct(r[2],s.tin)+'%'));leg.appendChild(d);
@@ -600,7 +606,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--muted);font-size:.9rem
   }
   function renderCards(){
     var box=$('cards');box.innerHTML='';
-    if(!cartoes.length)box.appendChild(mk('p','empty','Nenhum cartão ainda. Cadastre o primeiro acima para acompanhar faturas e limite.'));
+    if(!cartoes.length)box.appendChild(mk('p','empty','Nenhum cartão ainda. Toque no botão roxo, no canto de baixo, para cadastrar o primeiro e acompanhar faturas e limite.'));
     var h=new Date(),hoje=new Date(h.getFullYear(),h.getMonth(),h.getDate());
     cartoes.forEach(function(c){
       var us=usado(c),it=invItems(c,cur),tot=soma(it),due=invDue(c,cur),pg=paid(c,cur),row=mk('div','orow'),top=mk('div','otop');
@@ -623,10 +629,12 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--muted);font-size:.9rem
   }
   $('cadd').onclick=function(){
     var nome=$('cn').value.trim(),lm=parseValor($('cl').value),f=parseInt($('cf').value,10),v=parseInt($('cv').value,10);
-    if(!nome||!(lm>=0)||!(f>=1&&f<=31)||!(v>=1&&v<=31)){toast('Informe nome, limite e os dias (de 1 a 31) de fechamento e vencimento.');return}
+    if(!nome||!(lm>=0)||!(f>=1&&f<=31)||!(v>=1&&v<=31)){$('cerr').textContent='Informe nome, limite e os dias (de 1 a 31) de fechamento e vencimento.';return}
     cartoes.push({id:'c'+Date.now(),nome:nome,limite:lm,fecha:f,vence:v});sv('meucaixa:cartoes',cartoes);
-    ['cn','cl','cf','cv'].forEach(function(i){$(i).value=''});render();toast('Cartão cadastrado.');
+    ['cn','cl','cf','cv'].forEach(function(i){$(i).value=''});$('cerr').textContent='';$('dcard').close();render();toast('Cartão cadastrado.');
   };
+  $('cfab').onclick=function(){$('cerr').textContent='';$('dcard').showModal();$('cn').focus()};
+  $('ccan').onclick=function(){$('dcard').close()};
   var editing=null;
   function mdiff(a,b){return (+b.slice(0,4)-+a.slice(0,4))*12+(+b.slice(5,7)-+a.slice(5,7))}
   function fmtM(m){return MES[+m.slice(5,7)-1]+'/'+m.slice(0,4)}
@@ -635,7 +643,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--muted);font-size:.9rem
   function lastBk(){var b=ld('meucaixa:bk',0);$('lastbk').textContent=b?'Último backup: '+new Date(b).toLocaleDateString('pt-BR'):'Nenhum backup feito ainda.'}
 
   function aplicaTema(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('meucaixa:tema',t)}catch(e){}
-    $('tema').textContent=t==='dark'?'☀':'☾';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#000000':'#f2f2f4'}
+    $('tema').textContent=t==='dark'?'☀':'☾';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#000000':'#F4F1FA'}
   $('tema').onclick=function(){aplicaTema(document.documentElement.dataset.theme==='dark'?'light':'dark')};
   aplicaTema(document.documentElement.dataset.theme||'dark');
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(function(ok){$('prot').textContent=ok?'Proteção ativa: o navegador não apaga seus dados automaticamente.':'O navegador não confirmou a proteção automática. Instalar o app na tela inicial e fazer backups ajuda.'})}catch(e){}
