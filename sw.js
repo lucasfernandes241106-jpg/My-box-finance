@@ -1,7 +1,7 @@
 // Guarda o app no aparelho para abrir sem internet.
 // Ao publicar uma versão nova, troque o número em CACHE (ex.: v2).
-var CACHE = 'meucaixa-v12';
-var ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
+var CACHE = 'meucaixa-v11';
+var ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192-v2.png', 'icon-512-v2.png', 'icon-maskable-512-v2.png', 'apple-touch-icon-v2.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ARQUIVOS); }));
@@ -24,7 +24,7 @@ self.addEventListener('fetch', function (e) {
       var copia = resp.clone();
       caches.open(CACHE).then(function (c) { c.put(e.request, copia); });
       return resp;
-    }).catch(function () { return caches.match(e.request); })
+    }).catch(function () { return caches.match(e.request, { ignoreSearch: true }); })
   );
 });
 
